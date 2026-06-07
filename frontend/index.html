@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Handwritten Recognition | AI Studio</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Nuance Recognition</h1>
+            <p>High-fidelity handwritten digit and character identification powered by CNN.</p>
+        </header>
+
+        <div class="mode-selector">
+            <button class="mode-btn active" onclick="setMode('mnist')">Digits (MNIST)</button>
+            <button class="mode-btn" onclick="setMode('emnist')">Characters (EMNIST)</button>
+        </div>
+
+        <div class="main-content">
+            <div class="canvas-section">
+                <div class="canvas-container">
+                    <canvas id="drawing-canvas" width="400" height="400"></canvas>
+                </div>
+                <div class="controls">
+                    <button class="btn btn-secondary" onclick="clearCanvas()">
+                        <span>🗑️</span> Clear Pad
+                    </button>
+                    <button class="btn btn-primary" onclick="predictDrawing()">
+                        <span>🤖</span> Recognize
+                    </button>
+                </div>
+            </div>
+
+            <div class="results-section">
+                <div class="card">
+                    <h3>Recognition Result</h3>
+                    <div id="prediction-display">?</div>
+                    <div class="prediction-loader" id="loader"></div>
+                    <div id="result-meta">
+                        <span id="confidence-label">Confidence</span>
+                        <span id="confidence-text">0%</span>
+                        <div class="confidence-bar-container">
+                            <div id="confidence-bar"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>How it works</h3>
+                    <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.6;">
+                        Your drawing is captured, normalized to a 28x28 grayscale image, and processed by a Deep Convolutional Neural Network trained on millions of samples.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

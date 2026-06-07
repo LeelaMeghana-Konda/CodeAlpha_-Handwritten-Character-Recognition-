@@ -1,0 +1,12 @@
+tensorflow
+flask
+flask-cors
+numpy
+opencv-python
+pillow
+scikit-learn
+matplotlib
+emnist
+requests
+tqdm
+mnist
